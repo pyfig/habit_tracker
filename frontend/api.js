@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:8000/api';
+const API_URL = '/api';
 
 async function apiRequest(endpoint, method = 'GET', data = null, token = null) {
     const headers = { 'Content-Type': 'application/json' };
@@ -22,9 +22,9 @@ const authApi = {
 };
 
 const habitsApi = {
-    getAll: token => apiRequest('/habits', 'GET', null, token),
+    getAll: token => apiRequest('/habits/', 'GET', null, token),
     getById: (id, token) => apiRequest(`/habits/${id}`, 'GET', null, token),
-    create: (data, token) => apiRequest('/habits', 'POST', data, token),
+    create: (data, token) => apiRequest('/habits/', 'POST', data, token),
     update: (id, data, token) => apiRequest(`/habits/${id}`, 'PUT', data, token),
     delete: (id, token) => apiRequest(`/habits/${id}`, 'DELETE', null, token),
     archive: (id, token) => apiRequest(`/habits/${id}/archive`, 'POST', null, token),
@@ -37,7 +37,7 @@ const habitsApi = {
 
 const marksApi = {
     getByHabit: (habitId, token) => apiRequest(`/marks/habit/${habitId}`, 'GET', null, token),
-    create: (markData, token) => apiRequest('/marks', 'POST', markData, token),
+    create: (markData, token) => apiRequest('/marks/', 'POST', markData, token),
     delete: (id, token) => apiRequest(`/marks/${id}`, 'DELETE', null, token)
 };
 
