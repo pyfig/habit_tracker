@@ -76,6 +76,7 @@ cd habit_tracker
 | Frontend | [http://localhost:3000](http://localhost:3000) |                     
 
 Front-end is a static SPA (HTML / CSS / vanilla JS) served by Nginx.
+In the standard Docker setup, the frontend sends API requests to `/api` on the same host, and Nginx proxies them to the backend container.
 
 ---
 
