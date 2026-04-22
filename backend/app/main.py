@@ -3,11 +3,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.routes import auth, habits, marks, profile
 from app.models import Base
 from app.db import engine
+import os
 
 app = FastAPI(title="Habit Tracker API")
 
-# Настройка CORS
-origins = [
+default_origins = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "http://localhost:80",
@@ -17,6 +17,9 @@ origins = [
     "http://localhost:*",
     "http://127.0.0.1:*"
 ]
+
+origins_env = os.getenv("CORS_ORIGINS", "")
+origins = [origin.strip() for origin in origins_env.split(",") if origin.strip()] or default_origins
 
 app.add_middleware(
     CORSMiddleware,
